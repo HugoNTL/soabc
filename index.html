@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOABC: Saliency and Object-Aware Bullet Comments in Virtual Reality Videos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <section class="title">
+      <h1>SOABC: Saliency and Object-Aware Bullet Comments in Virtual Reality Videos</h1>
+      <p>Virtual Reality, 2026</p>
+      <p><a href="http://www.doi.org/10.1007/s10055-026-01479-z">[Paper]</a></p>
+      <ul class="authors">
+        <li>
+          NG, Tsz-Lok
+          <span class="affiliation">Hong Kong Polytechnic University</span>
+        </li>
+        <li>
+          CHUNG, Fu-Lai
+          <span class="affiliation">Hong Kong Polytechnic University</span>
+        </li>
+      </ul>
+    </section>
+  </header>
+
+  <main>
+    <section class="abstract">
+      <h2>Abstract</h2>
+      <p>Bullet comment, known as "Barrage", is a popular function in Video On Demand (VOD) streaming applications. It
+        refers to time-anchored comments that are directly displayed on top of the video. The comments generally contain
+        the audience's feedback on the current video scene. Bullet comments are now well-developed for 2D video and
+        applied to famous VOD streaming platforms such as BiliBili in China and Niconico in Japan. Previous study (Li et
+        al. 2022) observed that the 3D spherical display method, compared to the traditional 2D planar display method,
+        is more suitable for bullet comments in 360° videos because of its higher level of immersive experience.
+        However, due to the FoV limitation of VR head-mounted devices, the bullet comments out of the audience's FoV may
+        be omitted. Our previous work proposed a saliency-aware bullet comment framework for comment insertion to 360°
+        video. It effectively inserts the bullet comments into the audience's viewing fraction by saliency prediction.
+        However, the study observed that the saliency-aware bullet comments may block the main objects since the high
+        saliency spots are generally the location of the main object. Hence, we propose a dual-branch Saliency and
+        Object-Aware Bullet Comment (SOABC) framework including a saliency map prediction branch and a salient object
+        branch. It allows the bullet comments to be inserted into the high saliency spot while masking the comments if
+        they overlap with the main objects. According to the experimental results obtained, the proposed framework
+        demonstrates the effectiveness of SOABC approach.</p>
+    </section>
+
+    <section class="model-overview">
+      <h2>Model Overview</h2>
+      <figure>
+        <img src="assets/model-overview.png">
+        <figcaption>The proposed framework to generate the saliency and object-aware bullet comment (SOABC). The
+          framework is a dual-branch structure. Given the video frame sequence input, the Saliency Map Branch predicts
+          the saliency map by SalViT360 (Cokelek et al. 2023), and the Salient Object Branch predicts the salient object
+          by DATFormer (Zhao et al. 2023). With the original frame and saliency map, our saliency-aware bullet comment
+          generation algorithm then inserts the bullet comment to the target frame's position, and masks the part of the
+          comments that overlaps with the salient object. The audience can switch the masking feature on and off by the
+          Feature Switch.</figcaption>
+      </figure>
+    </section>
+
+    <section id="qualitative-results">
+      <div role="radiogroup" aria-label="Video ID">
+        <label><input type="radio" name="video-id" value="015" checked>015</label>
+        <label><input type="radio" name="video-id" value="041">041</label>
+        <label><input type="radio" name="video-id" value="054">054</label>
+        <label><input type="radio" name="video-id" value="189">189</label>
+        <label><input type="radio" name="video-id" value="198">198</label>
+      </div>
+      <div class="views">
+        <figure>
+          <figcaption>Base video</figcaption><video autoplay muted playsinline loop data-suffix=""></video>
+        </figure>
+        <figure>
+          <figcaption>Saliency map</figcaption><video autoplay muted playsinline loop data-suffix="_saliency"></video>
+        </figure>
+        <figure>
+          <figcaption>Spherical-Horizontal</figcaption><video autoplay muted playsinline loop data-suffix="_a"></video>
+        </figure>
+        <figure>
+          <figcaption>Spherical-Vertical</figcaption><video autoplay muted playsinline loop data-suffix="_b"></video>
+        </figure>
+        <figure>
+          <figcaption>Saliency-aware bullet comments</figcaption><video autoplay muted playsinline loop
+            data-suffix="_c"></video>
+        </figure>
+        <figure>
+          <figcaption>SOABC w/o object mask</figcaption><video autoplay muted playsinline loop data-suffix="_d"></video>
+        </figure>
+        <figure>
+          <figcaption>SOABC w/ object mask</figcaption><video autoplay muted playsinline loop data-suffix="_e"></video>
+        </figure>
+      </div>
+      <script>
+        const results = document.getElementById('qualitative-results');
+        const videos = results.querySelectorAll('video');
+        const base = videos[0];
+
+        function loadVideos() {
+          const id = results.querySelector('input:checked').value;
+          const folder = 'assets/results/' + id + '/';
+          for (const video of videos) {
+            video.src = folder + id + video.dataset.suffix + '.mp4';
+          }
+        }
+
+        base.ontimeupdate = () => {
+          if (base.paused) return;
+          for (const video of videos) {
+            if (!video.seeking && Math.abs(video.currentTime - base.currentTime) > 1 / 30) {
+              video.currentTime = base.currentTime;
+            }
+          }
+        };
+        results.onchange = loadVideos;
+        loadVideos();
+      </script>
+    </section>
+
+    <section class="bibtex">
+      <h2>BibTeX</h2>
+      <pre><code>@article{10.1007/s10055-026-01479-z,
+        author = {Ng, Tsz-Lok and Chung, Fu-Lai},
+        title = {{SOABC}: saliency and object-aware bullet comments in virtual reality videos},
+        journal = {Virtual Reality},
+        year = {2026},
+        month = {9},
+        doi = {10.1007/s10055-026-01479-z},
+        issn = {1434-9957},
+      }</code></pre>
+    </section>
+  </main>
+</body>
+
+</html>

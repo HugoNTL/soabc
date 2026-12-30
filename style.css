@@ -1,0 +1,128 @@
+body {
+  width: 85%;
+  margin: 5% auto;
+  font: 100% system-ui, sans-serif;
+  color: #202124;
+}
+
+header {
+  text-align: center;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+header p {
+  margin: 1% auto;
+}
+
+.authors {
+  display: flex;
+  justify-content: center;
+  column-gap: 5%;
+  margin: 1% 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.affiliation {
+  display: block;
+  font-size: 90%;
+}
+
+section {
+  margin: 5% auto 0;
+}
+
+.abstract,
+.bibtex,
+.model-overview,
+.title  {
+  width: 60%;
+}
+
+section h2 {
+  margin-bottom: 1%;
+  text-align: center;
+}
+
+.abstract p {
+  text-align: justify;
+}
+
+figure {
+  margin: 0;
+}
+
+.model-overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 1%;
+  text-align: justify;
+}
+
+a {
+  color: #174ea6;
+}
+
+pre {
+  padding: 2%;
+  overflow-x: auto;
+  background: #f3f5f7;
+}
+
+#qualitative-results {
+  max-width: 80%;
+  margin: 1% auto;
+  text-align: center;
+}
+
+#qualitative-results label {
+  display: inline-block;
+  padding: 1% 1%;
+  cursor: pointer;
+}
+
+#qualitative-results input {
+  position: absolute;
+  opacity: 0;
+}
+
+#qualitative-results label:has(:checked) {
+  color: #0060ff;
+  border-bottom: 2px solid;
+}
+
+#qualitative-results label:focus-within {
+  outline: 2px solid #0060ff;
+}
+
+#qualitative-results .views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2%;
+}
+
+#qualitative-results figure {
+  width: calc((100% - 24px) / 3);
+  margin: 0;
+}
+
+#qualitative-results figure:nth-child(-n+2) {
+  width: calc(50% - 6px);
+}
+
+#qualitative-results video {
+  display: block;
+  width: 100%;
+  margin-top: 1%;
+}
